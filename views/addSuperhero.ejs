@@ -1,0 +1,55 @@
+<h1>Agregar Superhéroe</h1>
+<form action="/api/heroes/agregar" method="POST">
+    <label for="nombreSuperHeroe">Nombre superhéroe:</label>
+    <input type="text" name="nombreSuperHeroe" id="nombreSuperHeroe" required>
+
+    <label for="nombreReal">Nombre real:</label>
+    <input type="text" name="nombreReal" id="nombreReal" required>
+
+    <label for="edad">Edad:</label>
+    <input type="number" name="edad" id="edad" required>
+
+    <label for="planetaOrigen">Planeta de origen:</label>
+    <input type="text" name="planetaOrigen" id="planetaOrigen" required>
+
+    <label for="debilidad">Debilidad:</label>
+    <input type="text" name="debilidad" id="debilidad" required>
+
+    <label>Poderes:</label>
+    <div id="poderes-container" class="container-array">
+        <input type="text" name="poderes[]" required>
+    </div>
+    <button type="button" onclick="agregarPoder()">Agregar otro poder</button>
+
+    <label>Aliados:</label>
+    <div id="aliados-container" class="container-array">
+        <input type="text" name="aliados[]" required>
+    </div>
+    <button type="button" onclick="agregarAliado()">Agregar otro aliado</button>
+
+    <label>Enemigos:</label>
+    <div id="enemigos-container" class="container-array">
+        <input type="text" name="enemigos[]" required>
+    </div>
+    <button type="button" onclick="agregarEnemigo()">Agregar otro enemigo</button>
+
+    <label for="creador">Creador:</label>
+    <input type="text" name="creador" id="creador" required>
+
+    <button type="submit">Guardar Superhéroe</button>
+</form>
+
+<script>
+    function agregarPoder() {
+        const div = document.getElementById("poderes-container");
+        div.insertAdjacentHTML("beforeend", '<input type="text" name="poderes[]" required>');
+    }
+    function agregarAliado() {
+        const div = document.getElementById("aliados-container");
+        div.insertAdjacentHTML("beforeend", '<input type="text" name="aliados[]" required>');
+    }
+    function agregarEnemigo() {
+        const div = document.getElementById("enemigos-container");
+        div.insertAdjacentHTML("beforeend", '<input type="text" name="enemigos[]" required>');
+    }
+</script>

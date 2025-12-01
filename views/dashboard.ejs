@@ -1,0 +1,86 @@
+<h1>Lista de Superhéroes</h1>
+
+<ul>
+  <% superheroes.forEach((heroe)=>{ %>
+    <li>
+      <details>
+        <summary><%= heroe.nombreSuperHeroe %></summary>
+
+        <p><strong>Nombre real:</strong> <%= heroe.nombreReal %></p>
+        <p><strong>Edad:</strong> <%= heroe.edad %></p>
+        <p><strong>Planeta de origen:</strong> <%= heroe.planetaOrigen %></p>
+        <p><strong>Debilidad:</strong> <%= heroe.debilidad %></p>
+
+        <p><strong>Poderes:</strong> <%= heroe.poderes.join(", ") %></p>
+        <p><strong>Aliados:</strong> <%= heroe.aliados.join(", ") %></p>
+        <p><strong>Enemigos:</strong> <%= heroe.enemigos.join(", ") %></p>
+
+        <p><strong>Creador:</strong> <%= heroe.creador %></p>
+        <p><strong>Creado en:</strong> <%= heroe.createdAt.toLocaleString() %></p>
+
+        <div class="acciones">
+          <a class="btonEditar" href="/api/heroes/<%= heroe._id %>/formularioActualizar">Editar</a>
+          <a class="btonEliminar" onclick="mostrarConfirmacion('<%= heroe._id %>')">Eliminar</a>
+        </div>
+      </details>
+    </li>
+  <% }) %>
+</ul>
+
+<div id="confirmacion">
+  <p>Seguro que queres eliminar?</p>
+  <button id="btnConfirmar">Eliminar</button>
+  <button id="btnCancelar">No</button>
+</div>
+
+<script>
+  let idActual = null;
+  const confirmacionModal = document.getElementById("confirmacion");
+  const btnConfirmar = document.getElementById("btnConfirmar");
+  const btnCancelar = document.getElementById("btnCancelar");
+
+  function mostrarConfirmacion(id){
+    idActual = id;
+    // La propiedad 'display: block' se maneja por CSS en styles.css
+    confirmacionModal.style.display = "block";
+  }
+
+  btnCancelar.onclick = function(){
+    confirmacionModal.style.display = "none";
+    idActual = null;
+  };
+
+  btnConfirmar.onclick = async function(){
+    if(idActual){
+      try {
+        confirmacionModal.style.display = "none";
+
+        // URL del endpoint DELETE
+        const url = "/api/heroes/delete/id/" + idActual;
+
+        // Utilizamos fetch para enviar la solicitud DELETE de forma asíncrona
+        const response = await fetch(url, {
+          method: 'DELETE',
+          headers: {
+            'Content-Type': 'application/json'
+          }
+        });
+
+        if (response.ok) {
+          alert("Superhéroe eliminado exitosamente.");
+          // Recarga la página para mostrar la lista sin el elemento borrado
+          window.location.reload();
+        } else {
+          // Manejo de errores
+          const errorData = await response.json();
+          alert("Error al eliminar: " + (errorData.message || response.statusText));
+        }
+
+      } catch (error) {
+        console.error("Error en la petición de eliminación:", error);
+        alert("Ocurrió un error de red al intentar eliminar.");
+      }
+    }
+    idActual = null;
+  };
+</script>
