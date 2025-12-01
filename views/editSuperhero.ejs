@@ -1,174 +1,159 @@
-<!DOCTYPE html>
-<html lang="en">
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f4f8;
+  }
 
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Actualizar Superhéroe</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      background-color: #f0f4f8;
-      padding: 20px;
-    }
+  form {
+    background-color: #ffffff;
+    padding: 20px;
+    border-radius: 10px;
+    max-width: 600px;
+    margin: auto;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+  }
 
-    form {
-      background-color: #ffffff;
-      padding: 20px;
-      border-radius: 10px;
-      max-width: 600px;
-      margin: auto;
-      box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
-    }
+  h1 {
+    text-align: center;
+    color: #333333;
+  }
 
-    h1 {
-      text-align: center;
-      color: #333333;
-    }
+  label {
+    display: block;
+    margin-top: 15px;
+    color: #555555;
+    font-weight: bold;
+  }
 
-    label {
-      display: block;
-      margin-top: 15px;
-      color: #555555;
-      font-weight: bold;
-    }
+  input[type="text"],
+  input[type="number"],
+  input[type="datetime-local"] {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+    border: 1px solid #cccccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+  }
 
-    input[type="text"],
-    input[type="number"],
-    input[type="datetime-local"] {
-      width: 100%;
-      padding: 8px;
-      margin-top: 5px;
-      border: 1px solid #cccccc;
-      border-radius: 5px;
-      box-sizing: border-box;
-    }
+  .item {
+    display: flex;
+    align-items: center;
+    margin-top: 5px;
+  }
 
-    .item {
-      display: flex;
-      align-items: center;
-      margin-top: 5px;
-    }
+  .item input {
+    flex: 1;
+    margin-right: 5px;
+  }
 
-    .item input {
-      flex: 1;
-      margin-right: 5px;
-    }
+  button {
+    margin-top: 15px;
+    padding: 10px 15px;
+    background-color: #4caf50;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+  }
 
-    button {
-      margin-top: 15px;
-      padding: 10px 15px;
-      background-color: #4caf50;
-      color: white;
-      border: none;
-      border-radius: 5px;
-      cursor: pointer;
-    }
+  button[type="button"] {
+    background-color: #2196f3;
+  }
 
-    button[type="button"] {
-      background-color: #2196f3;
-    }
+  .remove-btn {
+    background-color: #f44336;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    padding: 5px 8px;
+  }
 
-    .remove-btn {
-      background-color: #f44336;
-      color: white;
-      border: none;
-      border-radius: 5px;
-      cursor: pointer;
-      padding: 5px 8px;
-    }
+  button:hover {
+    opacity: 0.9;
+  }
 
-    button:hover {
-      opacity: 0.9;
-    }
+  .container-array {
+    margin-top: 5px;
+  }
+</style>
 
-    .container-array {
-      margin-top: 5px;
-    }
-  </style>
-</head>
+<h1>Actualizar Superhéroe</h1>
+<form action="/api/heroes/<%= superheroe._id %>/editar?_method=PUT" method="POST">
 
-<body>
+  <label>Nombre superhéroe:</label>
+  <input type="text" name="nombreSuperHeroe" value="<%= superheroe.nombreSuperHeroe %>" required>
 
-  <h1>Actualizar Superhéroe</h1>
-  <form action="/api/heroes/<%= superheroe._id %>/editar?_method=PUT" method="POST">
+  <label>Nombre real:</label>
+  <input type="text" name="nombreReal" value="<%= superheroe.nombreReal %>" required>
 
-    <label>Nombre superhéroe:</label>
-    <input type="text" name="nombreSuperHeroe" value="<%= superheroe.nombreSuperHeroe %>" required>
+  <label>Edad:</label>
+  <input type="number" name="edad" value="<%= superheroe.edad %>" required>
 
-    <label>Nombre real:</label>
-    <input type="text" name="nombreReal" value="<%= superheroe.nombreReal %>" required>
+  <label>Planeta de origen:</label>
+  <input type="text" name="planetaOrigen" value="<%= superheroe.planetaOrigen %>" required>
 
-    <label>Edad:</label>
-    <input type="number" name="edad" value="<%= superheroe.edad %>" required>
+  <label>Debilidad:</label>
+  <input type="text" name="debilidad" value="<%= superheroe.debilidad %>" required>
 
-    <label>Planeta de origen:</label>
-    <input type="text" name="planetaOrigen" value="<%= superheroe.planetaOrigen %>" required>
-
-    <label>Debilidad:</label>
-    <input type="text" name="debilidad" value="<%= superheroe.debilidad %>" required>
-
-    <!-- PODERES -->
-    <label>Poderes:</label>
-    <div id="poderes-container" class="container-array">
-      <% superheroe.poderes.forEach(function(poder){ %>
+  <!-- PODERES -->
+  <label>Poderes:</label>
+  <div id="poderes-container" class="container-array">
+    <% superheroe.poderes.forEach(function(poder){ %>
       <div class="item">
         <input type="text" name="poderes[]" value="<%= poder %>" required>
         <button type="button" class="remove-btn" onclick="eliminar(this)">X</button>
       </div>
       <% }) %>
-    </div>
-    <button type="button" onclick="agregarCampo('poderes-container','poderes[]')">Agregar poder</button>
+  </div>
+  <button type="button" onclick="agregarCampo('poderes-container','poderes[]')">Agregar poder</button>
 
-    <!-- ALIADOS -->
-    <label>Aliados:</label>
-    <div id="aliados-container" class="container-array">
-      <% superheroe.aliados.forEach(function(aliado){ %>
+  <!-- ALIADOS -->
+  <label>Aliados:</label>
+  <div id="aliados-container" class="container-array">
+    <% superheroe.aliados.forEach(function(aliado){ %>
       <div class="item">
         <input type="text" name="aliados[]" value="<%= aliado %>" required>
         <button type="button" class="remove-btn" onclick="eliminar(this)">X</button>
       </div>
       <% }) %>
-    </div>
-    <button type="button" onclick="agregarCampo('aliados-container','aliados[]')">Agregar aliado</button>
+  </div>
+  <button type="button" onclick="agregarCampo('aliados-container','aliados[]')">Agregar aliado</button>
 
-    <!-- ENEMIGOS -->
-    <label>Enemigos:</label>
-    <div id="enemigos-container" class="container-array">
-      <% superheroe.enemigos.forEach(function(enemigo){ %>
+  <!-- ENEMIGOS -->
+  <label>Enemigos:</label>
+  <div id="enemigos-container" class="container-array">
+    <% superheroe.enemigos.forEach(function(enemigo){ %>
       <div class="item">
         <input type="text" name="enemigos[]" value="<%= enemigo %>" required>
         <button type="button" class="remove-btn" onclick="eliminar(this)">X</button>
       </div>
       <% }) %>
-    </div>
-    <button type="button" onclick="agregarCampo('enemigos-container','enemigos[]')">Agregar enemigo</button>
+  </div>
+  <button type="button" onclick="agregarCampo('enemigos-container','enemigos[]')">Agregar enemigo</button>
 
-    <label>Creador:</label>
-    <input type="text" name="creador" value="<%= superheroe.creador %>" required>
+  <label>Creador:</label>
+  <input type="text" name="creador" value="<%= superheroe.creador %>" required>
 
-    <button type="submit">Guardar Superhéroe</button>
-  </form>
+  <button type="submit">Guardar Superhéroe</button>
+</form>
 
-  <script>
-    function agregarCampo(containerId, name) {
-      const container = document.getElementById(containerId);
-      const div = document.createElement("div");
-      div.classList.add("item");
+<script>
+  function agregarCampo(containerId, name) {
+    const container = document.getElementById(containerId);
+    const div = document.createElement("div");
+    div.classList.add("item");
 
-      div.innerHTML = `
+    div.innerHTML = `
         <input type="text" name="${name}" required>
         <button type="button" class="remove-btn" onclick="eliminar(this)">X</button>
       `;
 
-      container.appendChild(div);
-    }
+    container.appendChild(div);
+  }
 
-    function eliminar(btn) {
-      btn.parentElement.remove();
-    }
-  </script>
-
-</body>
-
-</html>
+  function eliminar(btn) {
+    btn.parentElement.remove();
+  }
+</script>

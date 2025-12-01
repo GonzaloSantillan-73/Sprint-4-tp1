@@ -7,7 +7,7 @@ body {
     margin: 0;
     /* Color de fondo aplicado a todo el body */
     background-color: #f0f4f8;
-    padding: 0;
+    /* Se añade padding general para el cuerpo del contenido */
 }
 
 /* Estilos de la Barra de Navegación */
@@ -64,8 +64,9 @@ main {
 }
 
 h1 {
+    /* Ajustado para formulario y dashboard */
     text-align: center;
-    color: #333;
+    color: #333333;
 }
 
 ul {
@@ -160,7 +161,8 @@ form {
     background-color: #ffffff;
     padding: 20px;
     border-radius: 10px;
-    max-width: 500px;
+    /* Se usa el max-width del código original (600px) para el form del formulario */
+    max-width: 600px;
     margin: auto;
     box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
 }
@@ -197,15 +199,57 @@ button {
 /* Estilo para los botones secundarios (Agregar otro) */
 button[type="button"] {
     background-color: #2196f3;
-    margin-left: 5px;
 }
 
 button:hover {
     opacity: 0.9;
 }
 
-.container-array input {
+.container-array {
     margin-top: 5px;
+}
+
+/* El input inicial que no tiene botón X */
+.container-array > input[type="text"] {
+    margin-top: 5px;
+}
+
+/* Estilos para la adición dinámica de campos (item-dinamico es usado en 'Agregar') */
+.item-dinamico {
+    display: flex; /* La clave para que input y botón X estén en línea */
+    align-items: center; /* Centra verticalmente el input y el botón */
+    margin-top: 5px;
+}
+
+.item-dinamico input {
+    /* Sobrescribe el 100% de width para que deje espacio al botón */
+    flex: 1;
+    margin-right: 5px;
+    margin-top: 0; /* Ya está separado por el margin-top del div padre */
+}
+
+/* Estilos originales para la edición (se mantienen) */
+.item {
+    display: flex;
+    align-items: center;
+    margin-top: 5px;
+}
+
+.item input {
+    flex: 1;
+    margin-right: 5px;
+}
+
+/* Estilo del botón de eliminar (usado en Agregar y Editar) */
+.remove-btn {
+    background-color: #f44336;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    padding: 5px 8px;
+    height: 34px; /* Ajusta la altura para que el botón se alinee mejor con el input */
+    line-height: 1.2; /* Ajuste interno */
 }
 
 /* ======================================= */
