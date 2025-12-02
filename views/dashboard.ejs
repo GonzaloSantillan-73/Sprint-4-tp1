@@ -19,7 +19,7 @@
         <p><strong>Creado en:</strong> <%= heroe.createdAt.toLocaleString() %></p>
 
         <div class="acciones">
-          <a class="btonEditar" href="/api/heroes/<%= heroe._id %>/formularioActualizar">Editar</a>
+          <a class="btonEditar" href="/heroes/<%= heroe._id %>/formularioActualizar">Editar</a>
           <a class="btonEliminar" onclick="mostrarConfirmacion('<%= heroe._id %>')">Eliminar</a>
         </div>
       </details>
@@ -56,7 +56,7 @@
         confirmacionModal.style.display = "none";
 
         // URL del endpoint DELETE
-        const url = "/api/heroes/delete/id/" + idActual;
+        const url = "/heroes/delete/id/" + idActual;
 
         // Utilizamos fetch para enviar la solicitud DELETE de forma asíncrona
         const response = await fetch(url, {

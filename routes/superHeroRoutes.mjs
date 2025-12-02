@@ -15,7 +15,7 @@ import { handleValidatorErrors } from "./errorMiddleware.mjs"
 
 const router = express.Router()
 
-router.get("/",mostrarInicioController)
+router.get("/inicio",mostrarInicioController)
 router.get("/heroes", obtenerTodosLosSuperheroesController)
 router.get("/heroes/formularioAgregar", formularioAgregarSuperheroesController)
 router.get("/heroes/:id/formularioActualizar", formularioActualizarSuperheroesController)

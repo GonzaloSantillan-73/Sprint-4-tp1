@@ -80,7 +80,7 @@
 </style>
 
 <h1>Actualizar Superhéroe</h1>
-<form action="/api/heroes/<%= superheroe._id %>/editar?_method=PUT" method="POST">
+<form action="/heroes/<%= superheroe._id %>/editar?_method=PUT" method="POST">
 
   <label>Nombre superhéroe:</label>
   <input type="text" name="nombreSuperHeroe" value="<%= superheroe.nombreSuperHeroe %>" required>

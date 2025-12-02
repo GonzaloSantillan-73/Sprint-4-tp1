@@ -38,7 +38,7 @@ const loggerMiddleware = (req, res, next) => {
 
 app.use(loggerMiddleware);
 
-app.use("/api", superHeroRoutes)
+app.use("/", superHeroRoutes)
 
 app.use((req, res) => {
   res.status(404).send({ mensaje: "Ruta no encontrada" })
